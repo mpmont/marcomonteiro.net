@@ -8,6 +8,11 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://marcomonteiro.net%{REQUEST_URI} [L,R=301]
+  # Língua: "/" vai para /pt/ se o browser pede pt antes de en; senão (ou sem cabeçalho) /en/.
+  # Esta regex é a única fonte da regra: tests/negociar.test.mjs e scripts/servir-dist.mjs leem-na daqui.
+  RewriteCond %{HTTP:Accept-Language} "^(?:\s*(?!en(?:[-;,\s]|$))[^,]*,)*\s*pt(?:[-;,\s]|$)" [NC]
+  RewriteRule ^$ /pt/ [R=302,L]
+  RewriteRule ^$ /en/ [R=302,L]
   # Ficheiros escondidos (exceto .well-known)
   RewriteRule (^|/)\.(?!well-known/) - [F]
 </IfModule>
@@ -23,6 +28,12 @@ ErrorDocument 404 /404.html
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set X-Frame-Options "DENY"
   Header always unset X-Powered-By
+
+  # O reencaminhamento de "/" depende da língua: não pode ficar em cache partilhada
+  <If "%{REQUEST_URI} == '/'">
+    Header always set Vary "Accept-Language"
+    Header always set Cache-Control "no-store"
+  </If>
 
   # Ficheiros com hash no nome são imutáveis
   <FilesMatch "\.[A-Za-z0-9_-]{8}\.(css|js)$">

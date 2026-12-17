@@ -7,8 +7,15 @@ const port = Number(process.argv[2] ?? 4322);
 const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 const htaccess = await readFile(join(root, '.htaccess'), 'utf8');
 const csp = htaccess.match(/Content-Security-Policy "([^"]+)"/)[1].replace(' upgrade-insecure-requests', '');
+// A mesma regra de língua que o Apache usa para "/"
+const linguaPt = new RegExp(htaccess.match(/HTTP:Accept-Language\} "([^"]+)"/)[1], 'i');
 createServer(async (req, res) => {
   let p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (p === '/') {
+    const destino = linguaPt.test(req.headers['accept-language'] ?? '') ? '/pt/' : '/en/';
+    res.writeHead(302, { Location: destino, Vary: 'Accept-Language', 'Cache-Control': 'no-store' }).end();
+    return;
+  }
   if (p.endsWith('/')) p += 'index.html';
   const f = join(root, p);
   if (!f.startsWith(root)) { res.writeHead(403).end(); return; }
