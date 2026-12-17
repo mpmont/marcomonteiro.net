@@ -32,3 +32,22 @@ test('a raiz reencaminha com 302 para /pt/ e depois /en/', () => {
 test('a resposta de / varia com a língua e não fica em cache', () => {
   assert.match(htaccess, /<If "%\{REQUEST_URI\} == '\/'">[\s\S]*Vary "Accept-Language"[\s\S]*no-store[\s\S]*<\/If>/);
 });
+
+// GitHub Pages não lê o .htaccess: /lingua.js faz o mesmo no browser e tem de concordar com a regex.
+import vm from 'node:vm';
+const linguaJs = readFileSync(new URL('../public/lingua.js', import.meta.url), 'utf8');
+const noBrowser = (h) => {
+  let destino;
+  const languages = h.split(',').map((x) => x.split(';')[0].trim()).filter(Boolean);
+  vm.runInNewContext(linguaJs, {
+    navigator: { languages, language: languages[0] },
+    location: { search: '', hash: '', replace: (u) => { destino = u; } },
+  });
+  return destino;
+};
+for (const [h, l] of casos) {
+  test(`lingua.js com "${h}" → /${l}/ (igual ao .htaccess)`, () => {
+    assert.equal(noBrowser(h), `/${l}/`);
+    assert.equal(lingua(h), l);
+  });
+}

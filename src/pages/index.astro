@@ -1,6 +1,6 @@
 ---
-// Em produção, o Apache reencaminha "/" pela língua do browser (.htaccess) e esta página nunca é servida.
-// Fica como recurso: sem mod_rewrite (dev, cópias estáticas) leva para a versão inglesa.
+// No GitHub Pages esta página é servida em "/": /lingua.js reencaminha pela língua do browser.
+// Sem JavaScript, o refresh leva para a versão inglesa. (Num Apache, o .htaccess trata disto antes.)
 import '../styles/global.css';
 ---
 <!doctype html>
@@ -8,7 +8,8 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=/en/">
+    <script is:inline src="/lingua.js"></script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript>
     <title>Marco Monteiro</title>
     <link rel="canonical" href="https://marcomonteiro.net/en/" />
     <meta name="robots" content="noindex" />
