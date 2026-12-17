@@ -1,9 +1,9 @@
-- { id: ch-cto, tipo: funcao, ordem: 1, periodo: "Desde 2025", texto: "CTO, CH Group" }
-- { id: monstros-diretor, tipo: funcao, ordem: 2, periodo: "Desde 2025", texto: "Diretor do departamento digital, Agência Monstros" }
-- { id: eisnt, tipo: funcao, ordem: 3, periodo: "Desde 2024", texto: "Formador, EISNT" }
-- { id: mpn, tipo: funcao, ordem: 4, periodo: "Desde 2024", texto: "Fundador, My Parting Note" }
-- { id: lead, tipo: funcao, ordem: 5, periodo: "Desde 2017", texto: "Lead Web Developer, Agência Monstros / Grupo CH" }
-- { id: dev, tipo: funcao, ordem: 6, periodo: "2013 a 2017", texto: "Web Developer, Agência Monstros / Grupo CH" }
-- { id: agencias, tipo: funcao, ordem: 7, periodo: "2008 a 2012", texto: "Web designer e web developer, em três agências" }
-- { id: pos-ciber, tipo: academico, ordem: 1, periodo: "2024 a 2025", texto: "Pós-graduação em Cibersegurança, Universidade Europeia, 18/20" }
-- { id: esec, tipo: academico, ordem: 2, periodo: "2005 a 2009", texto: "Design e Multimédia, Escola Superior de Educação de Coimbra" }
+- { id: ch-cto, tipo: funcao, ordem: 1, periodo: "Desde 2025", periodo_en: "Since 2025", texto: "CTO, CH Group", texto_en: "CTO, CH Group" }
+- { id: monstros-diretor, tipo: funcao, ordem: 2, periodo: "Desde 2025", periodo_en: "Since 2025", texto: "Diretor do departamento digital, Agência Monstros", texto_en: "Head of the digital department, Agência Monstros" }
+- { id: eisnt, tipo: funcao, ordem: 3, periodo: "Desde 2024", periodo_en: "Since 2024", texto: "Formador, EISNT", texto_en: "Trainer, EISNT" }
+- { id: mpn, tipo: funcao, ordem: 4, periodo: "Desde 2024", periodo_en: "Since 2024", texto: "Fundador, My Parting Note", texto_en: "Founder, My Parting Note" }
+- { id: lead, tipo: funcao, ordem: 5, periodo: "Desde 2017", periodo_en: "Since 2017", texto: "Lead Web Developer, Agência Monstros / Grupo CH", texto_en: "Lead Web Developer, Agência Monstros / CH Group" }
+- { id: dev, tipo: funcao, ordem: 6, periodo: "2013 a 2017", periodo_en: "2013 to 2017", texto: "Web Developer, Agência Monstros / Grupo CH", texto_en: "Web Developer, Agência Monstros / CH Group" }
+- { id: agencias, tipo: funcao, ordem: 7, periodo: "2008 a 2012", periodo_en: "2008 to 2012", texto: "Web designer e web developer, em três agências", texto_en: "Web designer and web developer at three agencies" }
+- { id: pos-ciber, tipo: academico, ordem: 1, periodo: "2024 a 2025", periodo_en: "2024 to 2025", texto: "Pós-graduação em Cibersegurança, Universidade Europeia, 18/20", texto_en: "Postgraduate degree in Cybersecurity, Universidade Europeia, 18/20" }
+- { id: esec, tipo: academico, ordem: 2, periodo: "2005 a 2009", periodo_en: "2005 to 2009", texto: "Design e Multimédia, Escola Superior de Educação de Coimbra", texto_en: "Design and Multimedia, Escola Superior de Educação de Coimbra" }

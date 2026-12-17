@@ -1,7 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import T from './T.astro';
-const recs = await getCollection('recomendacoes', (r) => r.data.ativo);
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const recs = (await getCollection('recomendacoes', (r) => r.data.ativo)).map((r) => ({
+  id: r.id,
+  pendente: r.data.pendente,
+  autor: r.data.autor,
+  ...(lang === 'pt'
+    ? { texto: r.data.texto, papel: r.data.papel, nota: r.data.traduzido && `(traduzido do ${r.data.traduzido})` }
+    : { texto: r.data.texto_en, papel: r.data.papel_en, nota: r.data.traduzido_en && `(translated from ${r.data.traduzido_en})` }),
+}));
 ---
 {recs.length > 0 && (
   <section class="recomendacoes faixa" aria-labelledby="recomendacoes-t">
@@ -9,9 +19,9 @@ const recs = await getCollection('recomendacoes', (r) => r.data.ativo);
     <div class="recs">
       {recs.map((r) => (
         <figure class="rec">
-          <blockquote lang={r.data.lingua}><p>“{r.data.texto}”</p></blockquote>
-          <figcaption><strong>{r.data.autor}</strong>, {r.data.papel}{r.data.traduzido && <> (traduzido do {r.data.traduzido})</>}</figcaption>
-          {r.data.pendente && <p class="pendente"><T s={r.data.pendente} onde={`recomendação ${r.id}`} /></p>}
+          <blockquote><p>“<T s={r.texto} onde={`recomendação ${r.id}`} />”</p></blockquote>
+          <figcaption><strong>{r.autor}</strong>, {r.papel}{r.nota && <> {r.nota}</>}</figcaption>
+          {r.pendente && <p class="pendente"><T s={r.pendente} onde={`recomendação ${r.id}`} /></p>}
         </figure>
       ))}
     </div>

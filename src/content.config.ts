@@ -3,7 +3,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const casos = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/casos' }),
+  loader: glob({ pattern: '*/*.md', base: './src/content/casos' }),
   schema: z.object({
     titulo: z.string(),
     ordem: z.number(),
@@ -22,8 +22,10 @@ const recomendacoes = defineCollection({
     texto: z.string(),
     autor: z.string(),
     papel: z.string(),
-    lingua: z.string().default('pt-PT'),
+    texto_en: z.string(),
+    papel_en: z.string(),
     traduzido: z.string().optional(),
+    traduzido_en: z.string().optional(),
     ativo: z.boolean(),
     pendente: z.string().optional(),
   }),
@@ -34,7 +36,9 @@ const percurso = defineCollection({
   schema: z.object({
     tipo: z.enum(['funcao', 'academico']),
     periodo: z.string(),
+    periodo_en: z.string(),
     texto: z.string(),
+    texto_en: z.string(),
     ordem: z.number(),
   }),
 });

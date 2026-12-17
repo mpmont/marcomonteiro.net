@@ -58,3 +58,27 @@ test('raiz de recurso: refresh para /en/ e links para as duas', () => {
   assert.ok(r.includes('href="/pt/"'));
   assert.ok(r.includes('href="/en/"'));
 });
+
+// ---- Conteúdo das coleções (Task 3)
+const conta = (html, re) => (html.match(re) ?? []).length;
+
+test('EN tem os mesmos casos e linhas de percurso que PT', () => {
+  assert.ok(conta(pt(), /<article class="caso"/g) > 0);
+  assert.equal(conta(en(), /<article class="caso"/g), conta(pt(), /<article class="caso"/g));
+  assert.equal(conta(en(), /<li>\s*<h3>/g), conta(pt(), /<li>\s*<h3>/g));
+  assert.ok(conta(pt(), /<th scope="row">/g) > 0);
+  assert.equal(conta(en(), /<th scope="row">/g), conta(pt(), /<th scope="row">/g));
+});
+
+test('EN não tem os textos PT das coleções', () => {
+  for (const s of ['O marketplace está lento', 'Ligar empresas e profissionais', 'Pós-graduação em Cibersegurança', 'Trabalhar com o Marco']) {
+    assert.ok(pt().includes(s), `PT devia ter "${s}"`);
+    assert.ok(!en().includes(s), `EN tem "${s}"`);
+  }
+});
+
+test('recomendações EN: nota de tradução e lang certo', () => {
+  assert.ok(en().includes('(translated from Portuguese)'));
+  assert.ok(!en().includes('lang="pt-PT"><p>“Working'), 'citação traduzida marcada como PT');
+  assert.ok(pt().includes('(traduzido do inglês)'));
+});

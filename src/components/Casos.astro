@@ -4,8 +4,12 @@ import T from './T.astro';
 import AnimMarketplace from './anim/Marketplace.astro';
 import AnimDorsais from './anim/Dorsais.astro';
 import AnimRede from './anim/Rede.astro';
+import type { Lang } from '../i18n';
 
-const casos = (await getCollection('casos', (c) => c.data.ativo))
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const casos = (await getCollection('casos', (c) => c.data.ativo && c.id.startsWith(`${lang}/`)))
   .sort((a, b) => a.data.ordem - b.data.ordem);
 const principais = casos.filter((c) => c.data.principal);
 const curtos = casos.filter((c) => !c.data.principal);

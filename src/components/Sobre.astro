@@ -1,6 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-const todos = (await getCollection('percurso')).map((e) => e.data).sort((a, b) => a.ordem - b.ordem);
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const todos = (await getCollection('percurso'))
+  .map((e) => e.data)
+  .map((e) => (lang === 'pt' ? e : { ...e, periodo: e.periodo_en, texto: e.texto_en })).sort((a, b) => a.ordem - b.ordem);
 const funcoes = todos.filter((e) => e.tipo === 'funcao');
 const academico = todos.filter((e) => e.tipo === 'academico');
 ---
