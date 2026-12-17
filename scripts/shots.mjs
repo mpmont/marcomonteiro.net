@@ -1,6 +1,6 @@
 // Capturas a várias larguras. Uso: node scripts/shots.mjs [url] [pasta] [ms]
 import { chromium } from 'playwright';
-const url = process.argv[2] ?? 'http://127.0.0.1:4321/';
+const url = process.argv[2] ?? 'http://127.0.0.1:4321/pt/';
 const out = process.argv[3] ?? 'shots';
 const wait = Number(process.argv[4] ?? 2200);
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });

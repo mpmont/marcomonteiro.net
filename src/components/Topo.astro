@@ -36,7 +36,8 @@ const seletor = {
   href: caminho(alvo),
   hreflang: HTML_LANG[alvo],
   texto: alvo.toUpperCase(),
-  label: alvo === 'en' ? 'English version' : 'Versão em português',
+  // começa pelo texto visível, para quem usa controlo por voz (WCAG 2.5.3)
+  label: alvo === 'en' ? 'EN, English version' : 'PT, versão em português',
 };
 ---
 <nav class="nav" aria-label={txt.nav}>

@@ -1,6 +1,6 @@
 // Percorre a página secção a secção e tira capturas do ecrã (estado depois das animações).
 import { chromium } from 'playwright';
-const url = process.argv[2] ?? 'http://127.0.0.1:4321/';
+const url = process.argv[2] ?? 'http://127.0.0.1:4321/pt/';
 const out = process.argv[3] ?? 'shots';
 const larguras = (process.argv[4] ?? '360,1280').split(',').map(Number);
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });

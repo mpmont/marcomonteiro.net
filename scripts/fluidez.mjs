@@ -1,6 +1,6 @@
 // Mede frames com CPU limitado 4x: animação do topo, scroll pela página e casos.
 import { chromium } from 'playwright';
-const url = process.argv[2] ?? 'http://127.0.0.1:4322/';
+const url = process.argv[2] ?? 'http://127.0.0.1:4322/pt/';
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
 const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
 const cdp = await p.context().newCDPSession(p);

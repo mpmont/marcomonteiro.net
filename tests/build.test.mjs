@@ -117,3 +117,13 @@ test('404 bilingue com links para as duas línguas', () => {
   assert.ok(h.includes('href="/pt/"'));
   assert.ok(!h.includes('rel="canonical"'));
 });
+
+// ---- Acessibilidade do seletor (revisão final): o nome acessível contém o texto visível (WCAG 2.5.3)
+test('seletor: aria-label começa pelo texto visível', () => {
+  for (const html of [pt(), en()]) {
+    for (const m of html.matchAll(/<a\b[^>]*data-lingua[^>]*>([^<]+)<\/a>/g)) {
+      const label = m[0].match(/aria-label="([^"]+)"/)?.[1];
+      assert.ok(label?.startsWith(m[1].trim()), `aria-label "${label}" não contém "${m[1]}"`);
+    }
+  }
+});
