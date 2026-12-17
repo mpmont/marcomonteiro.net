@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Topo from '../../components/Topo.astro';
+import Consultoria from '../../components/Consultoria.astro';
+import Casos from '../../components/Casos.astro';
+import Formacao from '../../components/Formacao.astro';
+import Recomendacoes from '../../components/Recomendacoes.astro';
+import Sobre from '../../components/Sobre.astro';
+import Contacto from '../../components/Contacto.astro';
+import Rodape from '../../components/Rodape.astro';
+import ConfirmarLista from '../../components/ConfirmarLista.astro';
+import { LANGS, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const meta = {
+  pt: {
+    title: 'Marco Monteiro: consultoria técnica e formação',
+    description: 'Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo. Consultoria técnica e formação para equipas, por um CTO com mais de 15 anos de desenvolvimento web.',
+  },
+  en: {
+    title: 'Marco Monteiro: technical consulting and training',
+    description: 'I help companies find out what is wrong with their software and fix it. Technical consulting and team training from a CTO with more than 15 years of web development.',
+  },
+}[lang];
+---
+<Base lang={lang} title={meta.title} description={meta.description}>
+  <Topo lang={lang} />
+  <main id="conteudo">
+    <Consultoria lang={lang} />
+    <Casos lang={lang} />
+    <Formacao lang={lang} />
+    <Recomendacoes lang={lang} />
+    <Sobre lang={lang} />
+    <Contacto lang={lang} />
+  </main>
+  <Rodape lang={lang} />
+  <ConfirmarLista />
+  <script src="../../scripts/anima.ts"></script>
+</Base>

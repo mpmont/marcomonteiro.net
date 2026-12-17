@@ -1,34 +1,48 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/og.png', Astro.site);
+import { HTML_LANG, caminho, type Lang } from '../i18n';
+interface Props { lang: Lang; title: string; description: string; canonico?: boolean }
+const { lang, title, description, canonico = true } = Astro.props;
+const canonical = new URL(caminho(lang), Astro.site);
+const og = new URL(lang === 'pt' ? '/og.png' : '/og-en.png', Astro.site);
+const ogAlt = {
+  pt: 'Marco Monteiro. Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo.',
+  en: 'Marco Monteiro. I help companies find out what is wrong with their software and fix it.',
+}[lang];
+const skip = { pt: 'Saltar para o conteúdo', en: 'Skip to content' }[lang];
 // Dados estruturados: sem telefone nem email.
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Marco Monteiro',
   url: Astro.site?.href,
-  jobTitle: 'CTO e formador',
+  jobTitle: lang === 'pt' ? 'CTO e formador' : 'CTO and trainer',
   description,
-  knowsAbout: ['Desenvolvimento web', 'PHP', 'Cibersegurança', 'Desenvolvimento seguro', 'Linux', 'Arquitetura de software'],
+  knowsAbout: lang === 'pt'
+    ? ['Desenvolvimento web', 'PHP', 'Cibersegurança', 'Desenvolvimento seguro', 'Linux', 'Arquitetura de software']
+    : ['Web development', 'PHP', 'Cybersecurity', 'Secure development', 'Linux', 'Software architecture'],
   sameAs: ['https://www.linkedin.com/in/marcomonteir0/', 'https://github.com/mpmont', 'https://blog.marcomonteiro.net'],
 };
 ---
 <!doctype html>
-<html lang="pt-PT">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonico && <>
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hreflang="pt-PT" href={new URL('/pt/', Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    </>}
     <meta name="theme-color" content="#4B3FC4" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'pt' ? 'en_GB' : 'pt_PT'} />
     <meta property="og:site_name" content="Marco Monteiro" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,14 +50,14 @@ const ld = {
     <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Marco Monteiro. Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo." />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+    <a class="skip" href="#conteudo">{skip}</a>
     <slot />
   </body>
 </html>

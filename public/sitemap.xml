@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://marcomonteiro.net/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://marcomonteiro.net/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://marcomonteiro.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcomonteiro.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcomonteiro.net/"/>
+  </url>
+  <url>
+    <loc>https://marcomonteiro.net/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://marcomonteiro.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcomonteiro.net/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcomonteiro.net/"/>
+  </url>
 </urlset>
