@@ -4,6 +4,10 @@ import T from './T.astro';
 import type { Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const txt = {
+  pt: { titulo: 'Recomendações', mais: 'Ver mais recomendações no LinkedIn' },
+  en: { titulo: 'Recommendations', mais: 'See more recommendations on LinkedIn' },
+}[lang];
 const recs = (await getCollection('recomendacoes', (r) => r.data.ativo)).map((r) => ({
   id: r.id,
   pendente: r.data.pendente,
@@ -15,7 +19,7 @@ const recs = (await getCollection('recomendacoes', (r) => r.data.ativo)).map((r)
 ---
 {recs.length > 0 && (
   <section class="recomendacoes faixa" aria-labelledby="recomendacoes-t">
-    <h2 class="sr" id="recomendacoes-t">Recomendações</h2>
+    <h2 class="sr" id="recomendacoes-t">{txt.titulo}</h2>
     <div class="recs">
       {recs.map((r) => (
         <figure class="rec">
@@ -25,6 +29,6 @@ const recs = (await getCollection('recomendacoes', (r) => r.data.ativo)).map((r)
         </figure>
       ))}
     </div>
-    <p class="recs-mais"><a href="https://www.linkedin.com/in/marcomonteir0/details/recommendations/">Ver mais recomendações no LinkedIn</a></p>
+    <p class="recs-mais"><a href="https://www.linkedin.com/in/marcomonteir0/details/recommendations/">{txt.mais}</a></p>
   </section>
 )}

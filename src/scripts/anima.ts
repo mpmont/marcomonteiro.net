@@ -132,6 +132,14 @@ document.querySelectorAll<SVGSVGElement>('.anim-rede svg').forEach((svg) => {
   document.addEventListener('pointerdown', (ev) => { if (!svg.contains(ev.target as Node)) apagar(); });
 });
 
+// Seletor de língua: os ids das secções são iguais nas duas línguas, por isso leva a secção atual.
+// Sem JavaScript, o link leva ao topo da outra língua.
+document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
+  a.addEventListener('click', () => {
+    if (location.hash) a.href = a.pathname + location.hash;
+  });
+});
+
 // Menu: ao escolher uma secção, fecha o painel (sem JS fica aberto, mas Esc e clique fora fecham).
 const menu = document.getElementById('menu');
 menu?.addEventListener('click', (ev) => {

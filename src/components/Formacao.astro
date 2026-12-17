@@ -1,17 +1,37 @@
 ---
-const areas = ['Backend e PHP', 'frontend', 'Linux', 'cibersegurança', 'desenvolvimento seguro', 'CMS', 'Git', 'IA aplicada ao desenvolvimento'];
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const txt = {
+  pt: {
+    titulo: 'Formação técnica dada por quem trabalha na área todos os dias.',
+    lead: 'Para centros de formação e equipas de empresas, com exercícios práticos.',
+    areasT: 'Áreas',
+    areas: ['Backend e PHP', 'frontend', 'Linux', 'cibersegurança', 'desenvolvimento seguro', 'CMS', 'Git', 'IA aplicada ao desenvolvimento'],
+    eisnt: 'Formador certificado (CCP) na EISNT desde março de 2024. Formação presencial ou online.',
+    botao: 'Pedir formação',
+  },
+  en: {
+    titulo: 'Technical training from someone who works in the field every day.',
+    lead: 'For training centres and company teams, with hands-on exercises.',
+    areasT: 'Areas',
+    areas: ['Backend and PHP', 'frontend', 'Linux', 'cybersecurity', 'secure development', 'CMS', 'Git', 'AI applied to development'],
+    eisnt: 'Certified trainer (CCP, Portugal) at EISNT since March 2024. Training in person or online.',
+    botao: 'Request training',
+  },
+}[lang];
 ---
 <section class="formacao faixa" id="formacao" aria-labelledby="formacao-t">
-  <h2 class="h2 h2-alarga" id="formacao-t">Formação técnica dada por quem trabalha na área todos os dias.</h2>
+  <h2 class="h2 h2-alarga" id="formacao-t">{txt.titulo}</h2>
   <div class="formacao-corpo">
-    <p class="formacao-lead">Para centros de formação e equipas de empresas, com exercícios práticos.</p>
+    <p class="formacao-lead">{txt.lead}</p>
     <div>
-      <h3 class="sr">Áreas</h3>
+      <h3 class="sr">{txt.areasT}</h3>
       <ul class="areas">
-        {areas.map((a) => <li>{a}</li>)}
+        {txt.areas.map((a) => <li>{a}</li>)}
       </ul>
     </div>
-    <p class="formacao-eisnt">Formador certificado (CCP) na EISNT desde março de 2024. Formação presencial ou online.</p>
-    <a class="btn btn-tinta" href="#contacto-formacao">Pedir formação</a>
+    <p class="formacao-eisnt">{txt.eisnt}</p>
+    <a class="btn btn-tinta" href="#contacto-formacao">{txt.botao}</a>
   </div>
 </section>

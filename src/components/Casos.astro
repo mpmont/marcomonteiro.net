@@ -13,10 +13,14 @@ const casos = (await getCollection('casos', (c) => c.data.ativo && c.id.startsWi
   .sort((a, b) => a.data.ordem - b.data.ordem);
 const principais = casos.filter((c) => c.data.principal);
 const curtos = casos.filter((c) => !c.data.principal);
+const txt = {
+  pt: { titulo: 'Alguns casos reais', problema: 'O problema', decisao: 'A decisão', resultado: 'O resultado', nota: 'Alguns destes trabalhos foram feitos em equipa, nas empresas onde trabalho.' },
+  en: { titulo: 'Some real cases', problema: 'The problem', decisao: 'The decision', resultado: 'The result', nota: 'Some of this work was done as part of a team, at the companies where I work.' },
+}[lang];
 const anims = { marketplace: AnimMarketplace, dorsais: AnimDorsais, rede: AnimRede };
 ---
 <section class="casos faixa" id="casos" aria-labelledby="casos-t">
-  <h2 class="h2 h2-cai" id="casos-t">Alguns casos reais</h2>
+  <h2 class="h2 h2-cai" id="casos-t">{txt.titulo}</h2>
 
   <div class="casos-lista">
     {principais.map((c) => {
@@ -26,13 +30,13 @@ const anims = { marketplace: AnimMarketplace, dorsais: AnimDorsais, rede: AnimRe
           <div class="caso-txt">
             <h3><T s={c.data.titulo} onde={c.id} /></h3>
             <dl>
-              <dt>O problema</dt>
+              <dt>{txt.problema}</dt>
               <dd><T s={c.data.problema} onde={c.id} /></dd>
-              {c.data.decisao && <><dt>A decisão</dt><dd><T s={c.data.decisao} onde={c.id} /></dd></>}
-              {c.data.resultado && <><dt>O resultado</dt><dd><T s={c.data.resultado} onde={c.id} /></dd></>}
+              {c.data.decisao && <><dt>{txt.decisao}</dt><dd><T s={c.data.decisao} onde={c.id} /></dd></>}
+              {c.data.resultado && <><dt>{txt.resultado}</dt><dd><T s={c.data.resultado} onde={c.id} /></dd></>}
             </dl>
           </div>
-          {A && <div class="caso-anim"><A /></div>}
+          {A && <div class="caso-anim"><A lang={lang} /></div>}
         </article>
       );
     })}
@@ -50,5 +54,5 @@ const anims = { marketplace: AnimMarketplace, dorsais: AnimDorsais, rede: AnimRe
     </ul>
   )}
 
-  <p class="nota">Alguns destes trabalhos foram feitos em equipa, nas empresas onde trabalho.</p>
+  <p class="nota">{txt.nota}</p>
 </section>

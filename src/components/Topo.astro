@@ -1,4 +1,7 @@
 ---
+import { HTML_LANG, caminho, outra, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 // Letras entre [ ] começam desafinadas e acertam. A ordem define a classe x1, x2…
 const nome = 'M[a]r[c]o [M]on[t]e[i]r[o]';
 const limpo = nome.replace(/[\[\]]/g, '');
@@ -10,25 +13,48 @@ const palavras = nome.split(' ').map((p) =>
   )
 );
 
-const menu = [
-  { href: '#consultoria', t: 'Consultoria' },
-  { href: '#casos', t: 'Casos' },
-  { href: '#formacao', t: 'Formação' },
-  { href: '#sobre', t: 'Sobre' },
-  { href: 'https://blog.marcomonteiro.net', t: 'Blog' },
-  { href: '#contacto', t: 'Contacto' },
-];
+const txt = {
+  pt: {
+    nav: 'Principal', fechar: 'Fechar',
+    menu: ['Consultoria', 'Casos', 'Formação', 'Sobre', 'Blog', 'Contacto'],
+    lead: 'Sou o Marco Monteiro, CTO, lead developer e formador. Desenvolvo para a web há mais de 15 anos e faço consultoria técnica e formação para equipas.',
+    problema: 'Tenho um problema técnico', formacao: 'Preciso de formação',
+  },
+  en: {
+    nav: 'Main', fechar: 'Close',
+    menu: ['Consulting', 'Cases', 'Training', 'About', 'Blog', 'Contact'],
+    lead: 'I’m Marco Monteiro, CTO, lead developer and trainer. I’ve been building for the web for more than 15 years, and I do technical consulting and training for teams.',
+    problema: 'I have a technical problem', formacao: 'I need training',
+  },
+}[lang];
+const hrefs = ['#consultoria', '#casos', '#formacao', '#sobre', 'https://blog.marcomonteiro.net', '#contacto'];
+const menu = hrefs.map((href, i) => ({ href, t: txt.menu[i] }));
+
+// Seletor de língua: aponta sempre para /pt/ ou /en/, nunca para "/" (que reencaminharia pela língua do browser).
+const alvo = outra(lang);
+const seletor = {
+  href: caminho(alvo),
+  hreflang: HTML_LANG[alvo],
+  texto: alvo.toUpperCase(),
+  label: alvo === 'en' ? 'English version' : 'Versão em português',
+};
 ---
-<nav class="nav" aria-label="Principal">
-  <!-- popover nativo: abre, fecha com Esc e com clique fora, mesmo sem JavaScript -->
-  <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu">
-    <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
-    Menu
-  </button>
-  <div class="menu" id="menu" popover>
-    <button class="menu-fechar" type="button" popovertarget="menu" popovertargetaction="hide">
-      Fechar
+<nav class="nav" aria-label={txt.nav}>
+  <div class="nav-barra">
+    <a class="lingua" data-lingua href={seletor.href} hreflang={seletor.hreflang} lang={seletor.hreflang} aria-label={seletor.label}>{seletor.texto}</a>
+    <!-- popover nativo: abre, fecha com Esc e com clique fora, mesmo sem JavaScript -->
+    <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu">
+      <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
+      Menu
     </button>
+  </div>
+  <div class="menu" id="menu" popover>
+    <div class="menu-barra">
+      <a class="lingua" data-lingua href={seletor.href} hreflang={seletor.hreflang} lang={seletor.hreflang} aria-label={seletor.label}>{seletor.texto}</a>
+      <button class="menu-fechar" type="button" popovertarget="menu" popovertargetaction="hide">
+        {txt.fechar}
+      </button>
+    </div>
     <ul>
       {menu.map((i, k) => <li class={`m${k + 1}`}><a href={i.href}>{i.t}</a></li>)}
     </ul>
@@ -51,10 +77,10 @@ const menu = [
   </h1>
 
   <div class="topo-corpo">
-    <p class="lead">Sou o Marco Monteiro, CTO, lead developer e formador. Desenvolvo para a web há mais de 15 anos e faço consultoria técnica e formação para equipas.</p>
+    <p class="lead">{txt.lead}</p>
     <div class="acoes">
-      <a class="btn btn-amarelo" href="#contacto-consultoria">Tenho um problema técnico</a>
-      <a class="btn btn-linha" href="#contacto-formacao">Preciso de formação</a>
+      <a class="btn btn-amarelo" href="#contacto-consultoria">{txt.problema}</a>
+      <a class="btn btn-linha" href="#contacto-formacao">{txt.formacao}</a>
     </div>
   </div>
 </header>

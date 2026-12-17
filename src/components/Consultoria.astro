@@ -1,16 +1,39 @@
 ---
-const dores = [
-  { q: 'Está lento ou falha e ninguém sabe porquê.', r: 'Meço, encontro a causa e digo o que corrigir primeiro.' },
-  { q: 'Ficou desatualizado e há medo de lhe mexer.', r: 'Planeio a atualização e testo-a fora de produção.' },
-  { q: 'Não sei se é seguro.', r: 'Revejo a aplicação, os acessos e o servidor, e entrego os riscos por prioridade.' },
-  { q: 'A equipa precisa de direção técnica.', r: 'Ajudo na arquitetura, na revisão de código e no processo de entrega.' },
-];
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const txt = {
+  pt: {
+    titulo: 'O que me costumam dizer',
+    dores: [
+      { q: 'Está lento ou falha e ninguém sabe porquê.', r: 'Meço, encontro a causa e digo o que corrigir primeiro.' },
+      { q: 'Ficou desatualizado e há medo de lhe mexer.', r: 'Planeio a atualização e testo-a fora de produção.' },
+      { q: 'Não sei se é seguro.', r: 'Revejo a aplicação, os acessos e o servidor, e entrego os riscos por prioridade.' },
+      { q: 'A equipa precisa de direção técnica.', r: 'Ajudo na arquitetura, na revisão de código e no processo de entrega.' },
+    ],
+    auditoria: 'Começamos por uma auditoria.',
+    auditoriaTxt: 'Tem âmbito e preço fechados à partida. No fim, recebe um relatório com os problemas, o impacto de cada um e a ordem por que os resolver. Pode corrigi-los com a sua equipa ou com a minha ajuda.',
+    botao: 'Tenho um problema técnico',
+  },
+  en: {
+    titulo: 'What people usually tell me',
+    dores: [
+      { q: 'It’s slow or it fails, and nobody knows why.', r: 'I measure, find the cause and tell you what to fix first.' },
+      { q: 'It’s out of date and everyone is afraid to touch it.', r: 'I plan the upgrade and test it outside production.' },
+      { q: 'I don’t know if it’s secure.', r: 'I review the application, the access and the server, and hand over the risks in order of priority.' },
+      { q: 'The team needs technical direction.', r: 'I help with the architecture, code review and the delivery process.' },
+    ],
+    auditoria: 'We start with an audit.',
+    auditoriaTxt: 'Scope and price are fixed up front. At the end, you get a report with the problems, the impact of each one and the order in which to solve them. You can fix them with your team or with my help.',
+    botao: 'I have a technical problem',
+  },
+}[lang];
 ---
 <section class="consultoria faixa" id="consultoria" aria-labelledby="consultoria-t">
-  <h2 class="h2 h2-aperta" id="consultoria-t">O que me costumam dizer</h2>
+  <h2 class="h2 h2-aperta" id="consultoria-t">{txt.titulo}</h2>
 
   <dl class="dores">
-    {dores.map((d) => (
+    {txt.dores.map((d) => (
       <div class="dor">
         <dt>{d.q}</dt>
         <dd>{d.r}</dd>
@@ -19,8 +42,8 @@ const dores = [
   </dl>
 
   <div class="auditoria">
-    <p class="auditoria-t">Começamos por uma auditoria.</p>
-    <p>Tem âmbito e preço fechados à partida. No fim, recebe um relatório com os problemas, o impacto de cada um e a ordem por que os resolver. Pode corrigi-los com a sua equipa ou com a minha ajuda.</p>
-    <a class="btn btn-tinta" href="#contacto-consultoria">Tenho um problema técnico</a>
+    <p class="auditoria-t">{txt.auditoria}</p>
+    <p>{txt.auditoriaTxt}</p>
+    <a class="btn btn-tinta" href="#contacto-consultoria">{txt.botao}</a>
   </div>
 </section>

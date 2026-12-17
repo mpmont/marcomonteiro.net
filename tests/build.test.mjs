@@ -82,3 +82,27 @@ test('recomendações EN: nota de tradução e lang certo', () => {
   assert.ok(!en().includes('lang="pt-PT"><p>“Working'), 'citação traduzida marcada como PT');
   assert.ok(pt().includes('(traduzido do inglês)'));
 });
+
+// ---- Componentes e seletor (Task 4)
+test('EN não tem textos PT dos componentes', () => {
+  for (const s of ['Saltar para o conteúdo', 'O que me costumam dizer', 'Conte-me', 'Fechar', 'Privacidade', 'Alguns casos reais', 'Formação técnica', 'Comecei no design', 'Página de produto', 'Ilustração']) {
+    assert.ok(!en().includes(s), `EN tem "${s}"`);
+  }
+  assert.ok(en().includes('Skip to content'));
+});
+
+test('seletor: dois links para a outra língua em cada página', () => {
+  const sel = (html) => [...html.matchAll(/<a\b[^>]*data-lingua[^>]*>/g)].map((m) => m[0]);
+  const p = sel(pt()), e = sel(en());
+  assert.equal(p.length, 2); assert.equal(e.length, 2);
+  for (const a of p) { assert.match(a, /href="\/en\/"/); assert.match(a, /hreflang="en"/); }
+  for (const a of e) { assert.match(a, /href="\/pt\/"/); assert.match(a, /hreflang="pt-PT"/); }
+});
+
+test('contactos EN: WhatsApp e assunto do email em inglês', () => {
+  const wa = [...en().matchAll(/href="https:\/\/wa\.me\/351917057804\?text=([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+  assert.equal(wa.length, 2);
+  for (const t of wa) assert.ok(t.startsWith('Hi Marco, I saw your website and would like to talk about '), t);
+  assert.ok(en().includes('subject=Consulting%20request'));
+  assert.ok(en().includes('subject=Training%20request'));
+});

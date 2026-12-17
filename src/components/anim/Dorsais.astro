@@ -1,4 +1,7 @@
 ---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 // Quatro inscrições. Antes: dorsais repetidos. Depois: um por atleta.
 // Números ilustrativos, não são dados reais.
 const slots = [
@@ -20,5 +23,7 @@ const slots = [
       </li>
     ))}
   </ol>
-  <figcaption class="sr">Ilustração: emails de inscrição que mostravam o mesmo dorsal passam a mostrar um dorsal diferente por atleta.</figcaption>
+  <figcaption class="sr">{lang === 'pt'
+    ? 'Ilustração: emails de inscrição que mostravam o mesmo dorsal passam a mostrar um dorsal diferente por atleta.'
+    : 'Illustration: registration emails that showed the same race number now show a different race number for each athlete.'}</figcaption>
 </figure>

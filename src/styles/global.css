@@ -175,8 +175,16 @@ main > .faixa:first-child::before {
   flex-direction: column;
 }
 
-/* Menu: botão fixo no canto e painel a ecrã inteiro (popover) */
-.menu-btn, .menu-fechar {
+/* Menu: seletor de língua + botão, fixos no canto; painel a ecrã inteiro (popover) */
+.nav-barra, .menu-barra { display: flex; align-items: center; gap: 0.5rem; }
+.nav-barra {
+  position: fixed;
+  z-index: 20;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  right: var(--margem);
+}
+.menu-barra { align-self: flex-end; }
+.menu-btn, .menu-fechar, .lingua {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -190,15 +198,19 @@ main > .faixa:first-child::before {
   cursor: pointer;
   transition: transform 160ms var(--mola), background-color 160ms, color 160ms;
 }
-.menu-btn {
-  position: fixed;
-  z-index: 20;
-  top: clamp(0.75rem, 2vw, 1.5rem);
-  right: var(--margem);
+.lingua {
+  justify-content: center;
+  min-width: 3rem;
+  padding-inline: 0.9em;
+  text-decoration: none;
+  letter-spacing: 0.04em;
 }
-.menu-btn:hover, .menu-fechar:hover { background: var(--amarelo); color: var(--tinta); }
-.menu-btn:active, .menu-fechar:active { transform: translateY(1px); }
-.menu-btn:focus-visible, .menu-fechar:focus-visible { outline-color: var(--amarelo); }
+.menu-btn:hover, .menu-fechar:hover, .lingua:hover { background: var(--amarelo); color: var(--tinta); }
+.menu-btn:active, .menu-fechar:active, .lingua:active { transform: translateY(1px); }
+.menu-btn:focus-visible, .menu-fechar:focus-visible, .nav-barra .lingua:focus-visible { outline-color: var(--amarelo); }
+/* dentro do painel amarelo: tinta em vez de amarelo */
+.menu .lingua:hover { background: var(--violeta); color: var(--branco); }
+.menu .lingua:focus-visible { outline-color: var(--tinta); }
 
 .menu-ico { display: grid; gap: 4px; width: 1.15rem; }
 .menu-ico span { display: block; height: 2px; background: currentColor; transform-origin: 0 50%; }
@@ -226,9 +238,9 @@ main > .faixa:first-child::before {
 .menu:popover-open { display: flex; flex-direction: column; }
 html:has(.menu:popover-open) { overflow: hidden; }
 
-.menu-fechar { align-self: flex-end; background: var(--tinta); }
+.menu-fechar, .menu .lingua { background: var(--tinta); }
 .menu ul { margin-top: auto; display: grid; gap: 0.1em; }
-.menu a {
+.menu li a {
   display: inline-block;
   font-family: var(--f-display);
   font-weight: var(--peso);
@@ -240,12 +252,12 @@ html:has(.menu:popover-open) { overflow: hidden; }
   background: linear-gradient(currentColor, currentColor) 0 92% / 0 0.08em no-repeat;
   transition: background-size 220ms var(--mola), color 160ms;
 }
-.menu a:hover, .menu a:focus-visible { background-size: 100% 0.08em; color: var(--violeta); }
-.menu a:focus-visible { outline-color: var(--tinta); }
+.menu li a:hover, .menu li a:focus-visible { background-size: 100% 0.08em; color: var(--violeta); }
+.menu li a:focus-visible { outline-color: var(--tinta); }
 
 /* Ao abrir, cada link entra largo e acerta: a mesma ideia do título, em pequeno */
 @media (prefers-reduced-motion: no-preference) {
-  .menu:popover-open a { animation: afinar-menu 420ms var(--mola) both; }
+  .menu:popover-open li a { animation: afinar-menu 420ms var(--mola) both; }
   .menu:popover-open .m2 a { animation-delay: 40ms; }
   .menu:popover-open .m3 a { animation-delay: 80ms; }
   .menu:popover-open .m4 a { animation-delay: 120ms; }
@@ -256,7 +268,7 @@ html:has(.menu:popover-open) { overflow: hidden; }
   from { font-stretch: 130%; opacity: 0; transform: translateY(0.3em); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-btn, .menu-fechar, .menu-ico span, .menu a { transition: none; }
+  .menu-btn, .menu-fechar, .lingua, .menu-ico span, .menu li a { transition: none; }
 }
 
 .titulo {
