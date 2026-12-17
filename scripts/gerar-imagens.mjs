@@ -11,12 +11,14 @@ body{width:1200px;height:630px;background:#4B3FC4;color:#fff;font-family:A;box-s
 h1{margin:0;font-weight:800;font-variation-settings:"wdth" 72;font-size:206px;line-height:.86;letter-spacing:-.02em}
 p{margin:0;font-weight:700;font-variation-settings:"wdth" 88;font-size:60px;line-height:1.02;max-width:17em;text-wrap:balance}
 .x{color:#FFC53D}</style>
-<h1>Marco Monteiro</h1><p>Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo.</p>`;
+<h1>Marco Monteiro</h1><p>{frase}</p>`;
+const ogPt = og.replace('{frase}', 'Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo.');
+const ogEn = og.replace('{frase}', 'I help companies find out what is wrong with their software and fix it.');
 const icon = `<!doctype html><style>${css}
 body{width:180px;height:180px;background:#4B3FC4;display:grid;place-items:center}
 b{font-family:A;font-weight:850;font-variation-settings:"wdth" 72;font-size:150px;line-height:1;color:#FFC53D;transform:translateY(4px)}</style><b>M</b>`;
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
-for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png']]) {
+for (const [html, w, h, out] of [[ogPt, 1200, 630, 'public/og.png'], [ogEn, 1200, 630, 'public/og-en.png'], [icon, 180, 180, 'public/apple-touch-icon.png']]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   // servida na mesma origem que as fontes
   await p.route(base + '/__img', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));

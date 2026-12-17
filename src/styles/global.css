@@ -691,3 +691,5 @@ mark.confirmar {
 
 /* 404 */
 .erro { justify-content: center; gap: 2rem; }
+.erro > div { display: grid; gap: 1.25rem; justify-items: start; }
+.erro > div + div { padding-top: 2rem; border-top: 2px solid rgb(255 255 255 / 0.25); }

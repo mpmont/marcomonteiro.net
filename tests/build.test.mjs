@@ -106,3 +106,14 @@ test('contactos EN: WhatsApp e assunto do email em inglês', () => {
   assert.ok(en().includes('subject=Consulting%20request'));
   assert.ok(en().includes('subject=Training%20request'));
 });
+
+// ---- 404 (Task 5)
+test('404 bilingue com links para as duas línguas', () => {
+  const h = ler('404.html');
+  assert.match(h, /<html lang="en"/);
+  assert.ok(h.includes('This page does not exist.'));
+  assert.ok(h.includes('Esta página não existe.'));
+  assert.ok(h.includes('href="/en/"'));
+  assert.ok(h.includes('href="/pt/"'));
+  assert.ok(!h.includes('rel="canonical"'));
+});

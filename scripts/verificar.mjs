@@ -1,6 +1,13 @@
 // Verificações automáticas: CSP/consola, teclado e foco, links, âncoras, sem JS, movimento reduzido.
 import { chromium } from 'playwright';
-const url = process.argv[2] ?? 'http://127.0.0.1:4322/';
+// Uso: node scripts/verificar.mjs http://127.0.0.1:4322/pt/  (ou …/en/)
+const url = process.argv[2] ?? 'http://127.0.0.1:4322/pt/';
+const lang = new URL(url).pathname.startsWith('/en/') ? 'en' : 'pt';
+const T = {
+  pt: { skip: 'Saltar para o conteúdo', wa: 'Olá Marco, vi o seu site e gostava de falar sobre ', accept: 'pt-PT,pt;q=0.9' },
+  en: { skip: 'Skip to content', wa: 'Hi Marco, I saw your website and would like to talk about ', accept: 'en-GB,en;q=0.9' },
+}[lang];
+console.log(`Língua: ${lang}`);
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
 const ok = (c, m) => console.log(c ? '  ok ' : '  FALHA', m);
 
@@ -38,7 +45,7 @@ const ok = (c, m) => console.log(c ? '  ok ' : '  FALHA', m);
   ok(invisivel.length === 0, `sem foco visível: ${invisivel.join(' | ') || 'nenhum'}`);
   // Saltar para o conteúdo
   await p.goto(url); await p.keyboard.press('Tab');
-  ok((await p.evaluate(() => document.activeElement.textContent)) === 'Saltar para o conteúdo', 'primeiro Tab = "Saltar para o conteúdo"');
+  ok((await p.evaluate(() => document.activeElement.textContent)) === T.skip, `primeiro Tab = "${T.skip}"`);
   await p.close();
 }
 
@@ -50,18 +57,22 @@ const ok = (c, m) => console.log(c ? '  ok ' : '  FALHA', m);
   console.log('Links');
   for (const h of links.filter((h) => h.startsWith('#'))) ok(await p.$(h) !== null, `âncora ${h}`);
   const wa = links.filter((h) => h.startsWith('https://wa.me/'));
-  for (const h of wa) ok(/^https:\/\/wa\.me\/351917057804\?text=/.test(h) && decodeURIComponent(h.split('text=')[1]).startsWith('Olá Marco, vi o seu site e gostava de falar sobre '), `WhatsApp: ${decodeURIComponent(h.split('text=')[1])}`);
+  for (const h of wa) ok(/^https:\/\/wa\.me\/351917057804\?text=/.test(h) && decodeURIComponent(h.split('text=')[1]).startsWith(T.wa), `WhatsApp: ${decodeURIComponent(h.split('text=')[1])}`);
   for (const h of links.filter((h) => h.startsWith('mailto:'))) ok(true, `email: ${decodeURIComponent(h)}`);
   for (const h of links.filter((h) => h.startsWith('http') && !h.includes('wa.me'))) console.log('     externo:', h);
   const texto = await p.evaluate(() => document.documentElement.outerHTML);
   ok(!/917\s?057\s?804/.test(texto.replace(/https:\/\/wa\.me\/351917057804/g, '')), 'número não aparece escrito fora do link wa.me');
   ok(!texto.includes('telephone'), 'sem telefone nos dados estruturados');
-  for (const a of ['/#consultoria', '/#formacao', '/#contacto-formacao']) {
+  // Links diretos. "/#formacao" é o formato antigo (emails já enviados): o servidor reencaminha pela língua.
+  const raiz = new URL('/', url).href;
+  for (const a of [`${url}#consultoria`, `${url}#formacao`, `${url}#contacto-formacao`, `${raiz}#formacao`]) {
     // página nova, como quem abre o link de um email
-    const q = await b.newPage({ viewport: { width: 390, height: 844 } });
-    await q.goto(new URL(a, url).href); await q.waitForTimeout(1200);
-    const { top, fim } = await q.evaluate((id) => ({ top: document.getElementById(id).getBoundingClientRect().top, fim: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2 }), a.slice(2));
+    const q = await b.newPage({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { 'Accept-Language': T.accept } });
+    await q.goto(a); await q.waitForTimeout(1200);
+    const id = a.split('#')[1];
+    const { top, fim, caminho } = await q.evaluate((id) => ({ top: document.getElementById(id).getBoundingClientRect().top, fim: Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2, caminho: location.pathname }), id);
     await q.close();
+    ok(caminho === `/${lang}/`, `${a} fica em /${lang}/ (${caminho})`);
     ok((top >= -2 && top < 60) || (fim && top >= 0 && top < 400), `${a} abre no sítio (top=${Math.round(top)}px${fim ? ', fim da página' : ''})`);
   }
   await p.close();
