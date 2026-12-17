@@ -1,0 +1,7 @@
+---
+import { partes } from '../lib/confirmar';
+interface Props { s: string; onde: string }
+const { s, onde } = Astro.props;
+const p = partes(s, onde);
+---
+{p.map((x) => x.pendente ? <mark class="confirmar">{x.t}</mark> : x.t)}

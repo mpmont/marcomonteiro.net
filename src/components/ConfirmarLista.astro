@@ -1,0 +1,23 @@
+---
+// Lista de tudo o que falta confirmar (conteúdo ativo + textos dos componentes). Só em dev/rascunho.
+import { getCollection } from 'astro:content';
+import { MARCADOR, rascunho } from '../lib/confirmar';
+
+const lista: string[] = [];
+const procurar = (onde: string, v: unknown) => {
+  for (const m of JSON.stringify(v).matchAll(MARCADOR)) lista.push(`${onde}: ${m[0]}`);
+};
+for (const c of await getCollection('casos', (c) => c.data.ativo)) procurar(`caso ${c.id}`, c.data);
+for (const r of await getCollection('recomendacoes', (r) => r.data.ativo)) procurar(`recomendação ${r.id}`, r.data);
+const fontes = import.meta.glob('./*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+for (const [f, src] of Object.entries(fontes)) {
+  if (f.includes('ConfirmarLista')) continue;
+  procurar(f.replace('./', ''), src);
+}
+---
+{rascunho && lista.length > 0 && (
+  <details class="confirmar-lista">
+    <summary>{lista.length} por confirmar (só em desenvolvimento)</summary>
+    <ul>{lista.map((l) => <li>{l}</li>)}</ul>
+  </details>
+)}

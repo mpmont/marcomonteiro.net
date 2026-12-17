@@ -1,0 +1,16 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const privacidade = {
+  pt: 'Privacidade: este site não usa cookies, analytics nem recursos de terceiros, e não tem formulários. Se me contactar por email ou WhatsApp, uso esses dados só para lhe responder.',
+  en: 'Privacy: this site uses no cookies, analytics or third-party resources, and has no forms. If you contact me by email or WhatsApp, I only use that data to reply to you.',
+}[lang];
+---
+<footer class="rodape">
+  <ul class="rodape-links">
+    <li><a href="https://github.com/mpmont" rel="me">GitHub</a></li>
+    <li><a href="https://blog.marcomonteiro.net">Blog</a></li>
+  </ul>
+  <p id="privacidade" class="privacidade">{privacidade}</p>
+</footer>

@@ -1,0 +1,22 @@
+---
+// Em produção, o Apache reencaminha "/" pela língua do browser (.htaccess) e esta página nunca é servida.
+// Fica como recurso: sem mod_rewrite (dev, cópias estáticas) leva para a versão inglesa.
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=/en/">
+    <title>Marco Monteiro</title>
+    <link rel="canonical" href="https://marcomonteiro.net/en/" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="faixa topo erro">
+      <p class="lead"><a href="/en/" hreflang="en">English</a> · <a href="/pt/" hreflang="pt-PT" lang="pt-PT">Português</a></p>
+    </main>
+  </body>
+</html>

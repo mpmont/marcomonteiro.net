@@ -1,0 +1,57 @@
+# Site estático. Só regras para esta pasta.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS e sem www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://marcomonteiro.net%{REQUEST_URI} [L,R=301]
+  # Língua: "/" vai para /pt/ se o browser pede pt antes de en; senão (ou sem cabeçalho) /en/.
+  # Esta regex é a única fonte da regra: tests/negociar.test.mjs e scripts/servir-dist.mjs leem-na daqui.
+  RewriteCond %{HTTP:Accept-Language} "^(?:\s*(?!en(?:[-;,\s]|$))[^,]*,)*\s*pt(?:[-;,\s]|$)" [NC]
+  RewriteRule ^$ /pt/ [R=302,L]
+  RewriteRule ^$ /en/ [R=302,L]
+  # Ficheiros escondidos (exceto .well-known)
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always unset X-Powered-By
+
+  # O reencaminhamento de "/" depende da língua: não pode ficar em cache partilhada
+  <If "%{REQUEST_URI} == '/'">
+    Header always set Vary "Accept-Language"
+    Header always set Cache-Control "no-store"
+  </If>
+
+  # Ficheiros com hash no nome são imutáveis
+  <FilesMatch "\.[A-Za-z0-9_-]{8}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|png|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddCharset utf-8 .html .css .js .xml .txt
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+</IfModule>

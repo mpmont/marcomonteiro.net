@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Quatro inscrições. Antes: dorsais repetidos. Depois: um por atleta.
+// Números ilustrativos, não são dados reais.
+const slots = [
+  { antes: '214', depois: '214', dup: false },
+  { antes: '214', depois: '215', dup: true },
+  { antes: '214', depois: '216', dup: true },
+  { antes: '217', depois: '217', dup: false },
+];
+---
+<figure class="anim anim-dors" data-anim="dors">
+  <ol>
+    {slots.map((s, i) => (
+      <li class={`dors-${i + 1}${s.dup ? ' dup' : ''}`}>
+        <span class="dors-email">Email {i + 1}</span>
+        <span class="dorsal">
+          {s.dup && <span class="dors-antes" aria-hidden="true">{s.antes}</span>}
+          <span class="dors-depois">{s.depois}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="sr">{lang === 'pt'
+    ? 'Ilustração: emails de inscrição que mostravam o mesmo dorsal passam a mostrar um dorsal diferente por atleta.'
+    : 'Illustration: registration emails that showed the same race number now show a different race number for each athlete.'}</figcaption>
+</figure>

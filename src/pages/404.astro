@@ -1,0 +1,18 @@
+---
+// Uma só 404 para as duas línguas: o Apache serve-a para qualquer endereço em falta.
+import Base from '../layouts/Base.astro';
+---
+<Base lang="en" canonico={false} title="Page not found · Página não encontrada: Marco Monteiro" description="This page does not exist. Esta página não existe.">
+  <main id="conteudo" class="faixa topo erro">
+    <div>
+      <h1 class="h2">This page does not exist.</h1>
+      <p class="lead">The address may be wrong, or the page has moved.</p>
+      <p><a class="btn btn-amarelo" href="/en/">Go to the home page</a></p>
+    </div>
+    <div lang="pt-PT">
+      <p class="h2" role="heading" aria-level="2">Esta página não existe.</p>
+      <p class="lead">O endereço pode estar errado ou a página mudou de sítio.</p>
+      <p><a class="btn btn-linha" href="/pt/" hreflang="pt-PT">Ir para a página inicial</a></p>
+    </div>
+  </main>
+</Base>

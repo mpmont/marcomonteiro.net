@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const todos = (await getCollection('percurso'))
+  .map((e) => e.data)
+  .map((e) => (lang === 'pt' ? e : { ...e, periodo: e.periodo_en, texto: e.texto_en })).sort((a, b) => a.ordem - b.ordem);
+const txt = {
+  pt: { titulo: 'Comecei no design, passei para o código e hoje dirijo tecnologia.', lead: 'Continuo a programar.', percurso: 'Percurso', academico: 'Formação académica', periodo: 'Período', funcao: 'Função', curso: 'Curso' },
+  en: { titulo: 'I started in design, moved to code and today I lead technology.', lead: 'I still write code.', percurso: 'Career', academico: 'Education', periodo: 'Period', funcao: 'Role', curso: 'Course' },
+}[lang];
+const funcoes = todos.filter((e) => e.tipo === 'funcao');
+const academico = todos.filter((e) => e.tipo === 'academico');
+---
+<section class="sobre faixa" id="sobre" aria-labelledby="sobre-t">
+  <h2 class="h2 h2-pesa" id="sobre-t">{txt.titulo}</h2>
+  <p class="sobre-lead">{txt.lead}</p>
+
+  <div class="sobre-grelha">
+    <div>
+      <h3>{txt.percurso}</h3>
+      <table class="percurso">
+        <thead class="sr"><tr><th scope="col">{txt.periodo}</th><th scope="col">{txt.funcao}</th></tr></thead>
+        <tbody>
+          {funcoes.map((f) => <tr><th scope="row">{f.periodo}</th><td>{f.texto}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>{txt.academico}</h3>
+      <table class="percurso">
+        <thead class="sr"><tr><th scope="col">{txt.periodo}</th><th scope="col">{txt.curso}</th></tr></thead>
+        <tbody>
+          {academico.map((f) => <tr><th scope="row">{f.periodo}</th><td>{f.texto}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import T from './T.astro';
+import AnimMarketplace from './anim/Marketplace.astro';
+import AnimDorsais from './anim/Dorsais.astro';
+import AnimRede from './anim/Rede.astro';
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const casos = (await getCollection('casos', (c) => c.data.ativo && c.id.startsWith(`${lang}/`)))
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+const principais = casos.filter((c) => c.data.principal);
+const curtos = casos.filter((c) => !c.data.principal);
+const txt = {
+  pt: { titulo: 'Alguns casos reais', problema: 'O problema', decisao: 'A decisão', resultado: 'O resultado', nota: 'Alguns destes trabalhos foram feitos em equipa, nas empresas onde trabalho.' },
+  en: { titulo: 'Some real cases', problema: 'The problem', decisao: 'The decision', resultado: 'The result', nota: 'Some of this work was done as part of a team, at the companies where I work.' },
+}[lang];
+const anims = { marketplace: AnimMarketplace, dorsais: AnimDorsais, rede: AnimRede };
+---
+<section class="casos faixa" id="casos" aria-labelledby="casos-t">
+  <h2 class="h2 h2-cai" id="casos-t">{txt.titulo}</h2>
+
+  <div class="casos-lista">
+    {principais.map((c) => {
+      const A = c.data.animacao ? anims[c.data.animacao] : null;
+      return (
+        <article class="caso">
+          <div class="caso-txt">
+            <h3><T s={c.data.titulo} onde={c.id} /></h3>
+            <dl>
+              <dt>{txt.problema}</dt>
+              <dd><T s={c.data.problema} onde={c.id} /></dd>
+              {c.data.decisao && <><dt>{txt.decisao}</dt><dd><T s={c.data.decisao} onde={c.id} /></dd></>}
+              {c.data.resultado && <><dt>{txt.resultado}</dt><dd><T s={c.data.resultado} onde={c.id} /></dd></>}
+            </dl>
+          </div>
+          {A && <div class="caso-anim"><A lang={lang} /></div>}
+        </article>
+      );
+    })}
+  </div>
+
+  {curtos.length > 0 && (
+    <ul class="curtos">
+      {curtos.map((c) => (
+        <li>
+          <h3><T s={c.data.titulo} onde={c.id} /></h3>
+          <p><T s={c.data.problema} onde={c.id} /></p>
+          {c.data.resultado && <p><T s={c.data.resultado} onde={c.id} /></p>}
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <p class="nota">{txt.nota}</p>
+</section>

@@ -1,0 +1,41 @@
+---
+// Barras à escala: 1 s real = 0,1 s de animação. 19 s, 8 s, 0,08 s e, depois da correção, 1,9 s.
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const txt = {
+  pt: {
+    barras: [
+      { t: 'Página de produto, segundo a queixa', c: 'v19', rot: '19 s' },
+      { t: 'Página inicial, segundo a queixa', c: 'v8', rot: '8 s' },
+      { t: 'Resposta do servidor, medida', c: 'v008', rot: '0,08 s' },
+      { t: 'Depois da correção, em média', c: 'v19d', rot: '1,9 s' },
+    ],
+    legenda: 'Barras à escala: 19 segundos na página de produto e 8 na página inicial, segundo a queixa; 0,08 segundos de resposta do servidor, medida; e 1,9 segundos em média depois da correção.',
+  },
+  en: {
+    barras: [
+      { t: 'Product page, according to the complaint', c: 'v19', rot: '19 s' },
+      { t: 'Home page, according to the complaint', c: 'v8', rot: '8 s' },
+      { t: 'Server response, measured', c: 'v008', rot: '0.08 s' },
+      { t: 'After the fix, on average', c: 'v19d', rot: '1.9 s' },
+    ],
+    legenda: 'Bars to scale: 19 seconds on the product page and 8 on the home page, according to the complaint; 0.08 seconds of server response, measured; and 1.9 seconds on average after the fix.',
+  },
+}[lang];
+const barras = txt.barras;
+---
+<figure class="anim anim-mkt" data-anim="mkt">
+  <ul>
+    {barras.map((b) => (
+      <li>
+        <span class="mkt-t">{b.t}</span>
+        <span class="mkt-linha">
+          <span class={`mkt-barra ${b.c}`}></span>
+          <span class="mkt-rot">{b.rot}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <figcaption class="sr">{txt.legenda}</figcaption>
+</figure>

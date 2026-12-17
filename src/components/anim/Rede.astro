@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Pontos que se ligam. Posições abstratas: sem mapa nem bandeiras.
+const p = [
+  [30, 60], [95, 25], [160, 70], [230, 30], [290, 85],
+  [60, 150], [140, 135], [215, 165], [275, 150], [180, 105],
+];
+const l = [
+  [0, 1], [1, 2], [2, 9], [9, 3], [3, 4], [0, 5], [5, 6], [6, 9],
+  [9, 7], [7, 8], [8, 4], [2, 6], [1, 3], [6, 7],
+];
+---
+<figure class="anim anim-rede" data-anim="rede">
+  <svg viewBox="0 0 320 200" role="img" aria-label={lang === 'pt' ? 'Ilustração: pontos isolados que se ligam numa rede.' : 'Illustration: isolated points that join up into a network.'}>
+    <g class="rede-l">
+      {l.map(([a, b], i) => (
+        <line x1={p[a][0]} y1={p[a][1]} x2={p[b][0]} y2={p[b][1]} pathLength="1" data-a={a} data-b={b} />
+      ))}
+    </g>
+    <g class="rede-p">
+      {p.map(([x, y], i) => <circle cx={x} cy={y} r="7" data-i={i} />)}
+    </g>
+  </svg>
+</figure>

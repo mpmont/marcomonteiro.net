@@ -1,0 +1,19 @@
+# texto/papel: versão PT. texto_en/papel_en: versão EN.
+# traduzido: língua original, dita em PT, quando "texto" é tradução. traduzido_en: o mesmo, dito em EN, quando "texto_en" é tradução.
+- id: ana-beatriz-matos
+  texto: "Trabalhar com o Marco é aprender todos os dias."
+  texto_en: "Working with Marco means learning something every day."
+  autor: "Ana Beatriz Matos"
+  papel: "colega de equipa"
+  papel_en: "colleague"
+  traduzido_en: "Portuguese"
+  ativo: true
+- id: emerson-nunes
+  texto: "Também é um ótimo líder de equipa, que lidera pelo exemplo."
+  # Excerto literal do original no LinkedIn (início da recomendação), sem alterações.
+  texto_en: "Marco is a great asset in any organization: responsible, organized and methodical…"
+  autor: "Emerson Nunes"
+  papel: "developer na equipa do Marco"
+  papel_en: "developer on Marco's team"
+  traduzido: "inglês"
+  ativo: true
