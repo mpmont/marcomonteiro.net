@@ -1,0 +1,26 @@
+---
+const dores = [
+  { q: 'Está lento ou falha e ninguém sabe porquê.', r: 'Meço, encontro a causa e digo o que corrigir primeiro.' },
+  { q: 'Ficou desatualizado e há medo de lhe mexer.', r: 'Planeio a atualização e testo-a fora de produção.' },
+  { q: 'Não sei se é seguro.', r: 'Revejo a aplicação, os acessos e o servidor, e entrego os riscos por prioridade.' },
+  { q: 'A equipa precisa de direção técnica.', r: 'Ajudo na arquitetura, na revisão de código e no processo de entrega.' },
+];
+---
+<section class="consultoria faixa" id="consultoria" aria-labelledby="consultoria-t">
+  <h2 class="h2 h2-aperta" id="consultoria-t">O que me costumam dizer</h2>
+
+  <dl class="dores">
+    {dores.map((d) => (
+      <div class="dor">
+        <dt>{d.q}</dt>
+        <dd>{d.r}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="auditoria">
+    <p class="auditoria-t">Começamos por uma auditoria.</p>
+    <p>Tem âmbito e preço fechados à partida. No fim, recebe um relatório com os problemas, o impacto de cada um e a ordem por que os resolver. Pode corrigi-los com a sua equipa ou com a minha ajuda.</p>
+    <a class="btn btn-tinta" href="#contacto-consultoria">Tenho um problema técnico</a>
+  </div>
+</section>

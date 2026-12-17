@@ -1,0 +1,11 @@
+- id: ana-beatriz-matos
+  texto: "Trabalhar com o Marco é aprender todos os dias."
+  autor: "Ana Beatriz Matos"
+  papel: "colega de equipa"
+  ativo: true
+- id: emerson-nunes
+  texto: "Também é um ótimo líder de equipa, que lidera pelo exemplo."
+  autor: "Emerson Nunes"
+  papel: "developer na equipa do Marco"
+  traduzido: "inglês"
+  ativo: true

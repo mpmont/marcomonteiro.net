@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import T from './T.astro';
+const recs = await getCollection('recomendacoes', (r) => r.data.ativo);
+---
+{recs.length > 0 && (
+  <section class="recomendacoes faixa" aria-labelledby="recomendacoes-t">
+    <h2 class="sr" id="recomendacoes-t">Recomendações</h2>
+    <div class="recs">
+      {recs.map((r) => (
+        <figure class="rec">
+          <blockquote lang={r.data.lingua}><p>“{r.data.texto}”</p></blockquote>
+          <figcaption><strong>{r.data.autor}</strong>, {r.data.papel}{r.data.traduzido && <> (traduzido do {r.data.traduzido})</>}</figcaption>
+          {r.data.pendente && <p class="pendente"><T s={r.data.pendente} onde={`recomendação ${r.id}`} /></p>}
+        </figure>
+      ))}
+    </div>
+    <p class="recs-mais"><a href="https://www.linkedin.com/in/marcomonteir0/details/recommendations/">Ver mais recomendações no LinkedIn</a></p>
+  </section>
+)}

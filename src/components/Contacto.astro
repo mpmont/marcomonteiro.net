@@ -1,0 +1,34 @@
+---
+const EMAIL = 'marco@marcomonteiro.net';
+const WA = 'https://wa.me/351917057804?text=';
+const BASE = 'Olá Marco, vi o seu site e gostava de falar sobre ';
+const vias = [
+  { id: 'contacto-consultoria', t: 'Consultoria', assunto: 'Pedido de consultoria', wa: 'consultoria' },
+  { id: 'contacto-formacao', t: 'Formação', assunto: 'Pedido de formação', wa: 'formação' },
+];
+const mailto = (a: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(a)}`;
+const wa = (s: string) => WA + encodeURIComponent(BASE + s);
+---
+<section class="contacto faixa" id="contacto" aria-labelledby="contacto-t">
+  <h2 class="h2 h2-solta" id="contacto-t">Conte-me o que se passa</h2>
+
+  <div class="vias">
+    {vias.map((v) => (
+      <div class="via" id={v.id}>
+        <h3>{v.t}</h3>
+        <div class="via-acoes">
+          <a class="btn btn-amarelo" href={mailto(v.assunto)}>Enviar email</a>
+          <a class="btn btn-linha btn-wa" href={wa(v.wa)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.5.7.7-2.4-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-2.6 3.6c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a5.9 5.9 0 0 1-2.9-2.5c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4Z" fill="currentColor"/></svg>
+            Falar por WhatsApp
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <ul class="outros">
+    <li>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+    <li><a href="https://www.linkedin.com/in/marcomonteir0/" rel="me">LinkedIn</a></li>
+  </ul>
+</section>

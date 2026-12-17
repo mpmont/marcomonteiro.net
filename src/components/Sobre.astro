@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+const todos = (await getCollection('percurso')).map((e) => e.data).sort((a, b) => a.ordem - b.ordem);
+const funcoes = todos.filter((e) => e.tipo === 'funcao');
+const academico = todos.filter((e) => e.tipo === 'academico');
+---
+<section class="sobre faixa" id="sobre" aria-labelledby="sobre-t">
+  <h2 class="h2 h2-pesa" id="sobre-t">Comecei no design, passei para o código e hoje dirijo tecnologia.</h2>
+  <p class="sobre-lead">Continuo a programar.</p>
+
+  <div class="sobre-grelha">
+    <div>
+      <h3>Percurso</h3>
+      <table class="percurso">
+        <thead class="sr"><tr><th scope="col">Período</th><th scope="col">Função</th></tr></thead>
+        <tbody>
+          {funcoes.map((f) => <tr><th scope="row">{f.periodo}</th><td>{f.texto}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Formação académica</h3>
+      <table class="percurso">
+        <thead class="sr"><tr><th scope="col">Período</th><th scope="col">Curso</th></tr></thead>
+        <tbody>
+          {academico.map((f) => <tr><th scope="row">{f.periodo}</th><td>{f.texto}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

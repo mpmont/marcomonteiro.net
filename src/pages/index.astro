@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Consultoria from '../components/Consultoria.astro';
+import Casos from '../components/Casos.astro';
+import Formacao from '../components/Formacao.astro';
+import Recomendacoes from '../components/Recomendacoes.astro';
+import Sobre from '../components/Sobre.astro';
+import Contacto from '../components/Contacto.astro';
+import Rodape from '../components/Rodape.astro';
+import ConfirmarLista from '../components/ConfirmarLista.astro';
+---
+<Base
+  title="Marco Monteiro: consultoria técnica e formação"
+  description="Ajudo empresas a perceber o que está mal no seu software e a corrigi-lo. Consultoria técnica e formação para equipas, por um CTO com mais de 15 anos de desenvolvimento web."
+>
+  <Topo />
+  <main id="conteudo">
+    <Consultoria />
+    <Casos />
+    <Formacao />
+    <Recomendacoes />
+    <Sobre />
+    <Contacto />
+  </main>
+  <Rodape />
+  <ConfirmarLista />
+  <script src="../scripts/anima.ts"></script>
+</Base>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+config/*.local.*
+
+# Ferramentas locais (skills do agente), fora do repositório
+.agents/
+.claude/
+skills-lock.json

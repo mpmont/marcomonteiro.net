@@ -1,0 +1,60 @@
+---
+// Letras entre [ ] começam desafinadas e acertam. A ordem define a classe x1, x2…
+const nome = 'M[a]r[c]o [M]on[t]e[i]r[o]';
+const limpo = nome.replace(/[\[\]]/g, '');
+
+let n = 0;
+const palavras = nome.split(' ').map((p) =>
+  [...p.matchAll(/\[(.)\]|([^\[\]])/g)].map((m) =>
+    m[1] ? { c: m[1], x: ++n } : { c: m[2], x: 0 }
+  )
+);
+
+const menu = [
+  { href: '#consultoria', t: 'Consultoria' },
+  { href: '#casos', t: 'Casos' },
+  { href: '#formacao', t: 'Formação' },
+  { href: '#sobre', t: 'Sobre' },
+  { href: 'https://blog.marcomonteiro.net', t: 'Blog' },
+  { href: '#contacto', t: 'Contacto' },
+];
+---
+<nav class="nav" aria-label="Principal">
+  <!-- popover nativo: abre, fecha com Esc e com clique fora, mesmo sem JavaScript -->
+  <button class="menu-btn" type="button" popovertarget="menu" aria-controls="menu">
+    <span class="menu-ico" aria-hidden="true"><span></span><span></span><span></span></span>
+    Menu
+  </button>
+  <div class="menu" id="menu" popover>
+    <button class="menu-fechar" type="button" popovertarget="menu" popovertargetaction="hide">
+      Fechar
+    </button>
+    <ul>
+      {menu.map((i, k) => <li class={`m${k + 1}`}><a href={i.href}>{i.t}</a></li>)}
+    </ul>
+  </div>
+</nav>
+
+<header class="topo faixa" id="topo">
+
+  <h1 class="titulo">
+    <span class="sr">{limpo}</span>
+    <span class="titulo-vis" aria-hidden="true">
+      {palavras.map((w) => (
+        <span class="w">
+          {w.map((l) => l.x
+            ? <span class={`x x${l.x}`} data-l={l.c}><span>{l.c}</span></span>
+            : l.c)}
+        </span>
+      ))}
+    </span>
+  </h1>
+
+  <div class="topo-corpo">
+    <p class="lead">Sou o Marco Monteiro, CTO, lead developer e formador. Desenvolvo para a web há mais de 15 anos e faço consultoria técnica e formação para equipas.</p>
+    <div class="acoes">
+      <a class="btn btn-amarelo" href="#contacto-consultoria">Tenho um problema técnico</a>
+      <a class="btn btn-linha" href="#contacto-formacao">Preciso de formação</a>
+    </div>
+  </div>
+</header>
