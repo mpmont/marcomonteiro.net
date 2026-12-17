@@ -127,3 +127,12 @@ test('seletor: aria-label começa pelo texto visível', () => {
     }
   }
 });
+
+test('recomendação do Emerson em EN é o original, sem nota de tradução', () => {
+  const h = en();
+  const i = h.indexOf('Marco is a great asset in any organization');
+  assert.ok(i > 0, 'falta o texto original');
+  const fig = h.slice(i, h.indexOf('</figure>', i));
+  assert.ok(fig.includes('Emerson Nunes'));
+  assert.ok(!fig.includes('translated'));
+});

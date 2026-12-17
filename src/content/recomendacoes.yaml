@@ -10,7 +10,8 @@
   ativo: true
 - id: emerson-nunes
   texto: "Também é um ótimo líder de equipa, que lidera pelo exemplo."
-  texto_en: "[CONFIRMAR: texto original em inglês da recomendação no LinkedIn]"
+  # Excerto literal do original no LinkedIn (início da recomendação), sem alterações.
+  texto_en: "Marco is a great asset in any organization: responsible, organized and methodical…"
   autor: "Emerson Nunes"
   papel: "developer na equipa do Marco"
   papel_en: "developer on Marco's team"
