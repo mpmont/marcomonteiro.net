@@ -245,7 +245,9 @@ html:has(.menu:popover-open) { overflow: hidden; }
   font-family: var(--f-display);
   font-weight: var(--peso);
   font-stretch: var(--largura);
-  font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem);
+  /* o menor de dois limites: a largura e a altura do ecrã.
+     Altura: 6 linhas (+ espaços) no que sobra depois da barra de cima e das margens (~10rem). */
+  font-size: clamp(1.75rem, min(1.2rem + 7vw, (100dvh - 10rem) / 6.4), 7.5rem);
   line-height: 1;
   letter-spacing: -0.015em;
   text-decoration: none;
